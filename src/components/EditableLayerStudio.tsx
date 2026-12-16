@@ -99,10 +99,27 @@ const STUDIO_PRESETS: StudioPreset[] = [
 ];
 
 function sanitizeSvgMarkup(rawSvg: string): string {
-  return DOMPurify.sanitize(rawSvg, {
+  const clean = DOMPurify.sanitize(rawSvg, {
     USE_PROFILES: { svg: true },
     ADD_ATTR: ["data-layer-name", "letter-spacing", "text-anchor"],
   });
+  try {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(clean, "image/svg+xml");
+    const svgEl = doc.querySelector("svg");
+    if (!svgEl) return clean;
+    const groups = Array.from(svgEl.children).filter(
+      (child) => child.tagName.toLowerCase() === "g"
+    );
+    groups.forEach((g, idx) => {
+      if (!g.getAttribute("id")) {
+        g.setAttribute("id", `layer-${idx + 1}`);
+      }
+    });
+    return new XMLSerializer().serializeToString(svgEl);
+  } catch {
+    return clean;
+  }
 }
 
 function parseSvgStructure(svgString: string): {

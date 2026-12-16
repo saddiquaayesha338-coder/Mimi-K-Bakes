@@ -1,0 +1,6 @@
+{
+  "name": "Mimi K. Bakes",
+  "description": "Boutique patisserie in Sydney specialising in handcrafted gourmet cupcakes, custom celebration boxes, and white-chocolate cake pops.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
